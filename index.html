@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASYRHA – Seeing Beyond Limits</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="nav-logo">
+  <div class="nav-logo-circle">
+    <img src="logo.webp" alt="BASYRHA Logo">
+  </div>
+  BAS<span>Y</span>RHA
+</div>
+<button class="nav-toggle" id="navToggle" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+<ul class="nav-links" id="navLinks">
+  <li><a href="#about" onclick="closeNav()">About</a></li>
+  <li><a href="#how" onclick="closeNav()">How It Works</a></li>
+  <li><a href="#features" onclick="closeNav()">Features</a></li>
+  <li><a href="#plans" onclick="closeNav()">Plans</a></li>
+  <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+</ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">Seeing Beyond Limits</div>
+    <h1 class="fade-in">AI-Powered <em>Vision</em><br>for the Blind</h1>
+    <p class="fade-in">A wearable smart device that uses real-time computer vision and voice AI to help blind and visually impaired individuals navigate the world independently.</p>
+    <a href="#about" class="hero-cta fade-in">Discover BASYRHA</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+  <!-- LEFT -->
+  <div class="about-text">
+    <p class="section-label">Who We Are</p>
+
+    <h2 class="section-title">Engineering Independence for the Visually Impaired</h2>
+
+    <p class="section-body">
+basyrha is an AI-powered, wearable smart assistant designed to redefine independence for the blind and visually impaired. It uses intelligent vision and voice technologies to transform everyday challenges into safer and more confident experiences.
+    </p>
+
+    <p class="section-body" style="margin-top:20px;">
+Beyond traditional tools, basyrha acts as an intelligent companion, helping users navigate the world with freedom and peace of </p>
+    <a href="pay.html" class="buy-btn">Buy Now</a>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="about-visual">
+    <div class="eye-graphic">
+      <img src="about_img.webp" alt="">
+    </div>
+  </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <p class="section-label">The Process</p>
+  <h2 class="section-title">How BASYRHA Works</h2>
+  <p class="section-body">Three seamless steps — from sensing the world to delivering real-time audio guidance directly to the user.</p>
+  <div class="steps">
+    <div class="step fade-in">
+      <div class="step-num">01</div>
+      <h3>Capture - Sense</h3>
+      <p>The lightweight wearable device uses an integrated smart camera to continuously capture the environment in front of the user — detecting obstacles, reading text, recognising faces and objects in real time.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">02</div>
+      <h3>AI Processing</h3>
+      <p>Captured frames are processed by our cloud-based AI engine — powered by advanced Computer Vision (CV) and Natural Language Processing (NLP) models — that interprets the scene and determines the appropriate voice response within milliseconds.</p>
+    </div>
+    <div class="step fade-in">
+      <div class="step-num">03</div>
+      <h3>Voice - Safety Response</h3>
+      <p>The user receives clear, natural voice feedback through earphones. In emergencies, the SOS system automatically notifies family members with the user's live GPS location and a real-time snapshot of the scene.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Core Features</h2>
+  </div>
+
+  <div class="features-grid">
+
+    <!-- Feature 1 -->
+    <div class="feature-card">
+
+      <!-- الصورة -->
+      <div class="feature-img">
+        <img src="Ai.webp" alt="AI Assistant">
+      </div>
+
+      <div class="feature-body">
+        <h3>AI Personal Assistant</h3>
+        <p>An intelligent voice assistant that understands natural language commands, describes surroundings in detail, reads text aloud, and identifies people and objects.</p>
+      </div>
+
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="feature-card">
+
+      <div class="feature-img">
+        <img src="nav.webp" alt="Navigation">
+      </div>
+
+      <div class="feature-body">
+        <h3>Seamless Navigation</h3>
+        <p>Real-time GPS-powered navigation with step-by-step audio directions and obstacle detection for independent travel.</p>
+      </div>
+
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="feature-card">
+
+      <div class="feature-img">
+        <img src="sos.webp" alt="SOS">
+      </div>
+
+      <div class="feature-body">
+        <h3>SOS Emergency System</h3>
+        <p>One-command emergency system that sends location and alerts instantly to family members.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- SUBSCRIPTION PLANS -->
+<section id="plans">
+  <p class="section-label">Pricing</p>
+  <h2 class="section-title">Subscription Plans</h2>
+  <p class="section-body">Direct device purchase + a simple monthly software subscription. No hidden fees.</p>
+  <div class="plans-grid">
+ 
+    <!-- Basic -->
+    <div class="plan-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price">$5<span>/mo</span></div>
+      <ul class="plan-features">
+        <li>GPS navigation & audio directions</li>
+        <li>Basic voice assistant</li>
+        <li>SOS emergency alerts</li>
+        <li>Standard cloud storage</li>
+      </ul>
+      <button class="plan-btn" onclick="window.location.href='pay.html'">Get Started</button>
+    </div>
+ 
+    <!-- Standard -->
+    <div class="plan-card popular">
+      <div class="popular-badge">Most Popular</div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-price">$10<span>/mo</span></div>
+      <ul class="plan-features">
+        <li>All Basic features included</li>
+        <li>Object & face recognition</li>
+        <li>Text-to-speech reading</li>
+        <li>Family app tracking</li>
+        <li>Faster AI processing</li>
+      </ul>
+      <button class="plan-btn" onclick="window.location.href='pay.html'">Get Started</button>
+    </div>
+ 
+    <!-- Premium -->
+    <div class="plan-card">
+      <div class="plan-name">Premium</div>
+      <div class="plan-price">$20<span>/mo</span></div>
+      <ul class="plan-features">
+        <li>All Standard features included</li>
+        <li>Unlimited cloud storage</li>
+        <li>24/7 video assistance</li>
+        <li>Health monitoring</li>
+        <li>Priority support</li>
+      </ul>
+      <button class="plan-btn" onclick="window.location.href='pay.html'">Get Started</button>
+    </div>
+ 
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Let's Talk</h2>
+    <p class="section-body">Whether you're a potential partner, investor, rehabilitation centre, or someone whose family member could benefit — we'd love to hear from you.</p>
+
+    <div class="contact-detail">
+      
+      <div>
+        <h4>Location</h4>
+        <p>Mansoura National University, Mansoura, Egypt</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      
+      <div>
+        <h4>Email</h4>
+        <p>hello@basyrha.com</p>
+      </div>
+    </div>
+    <div class="contact-detail">
+      
+      <div>
+        <h4>phone</h4>
+        <p>+20102222222</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--navy); margin-bottom:28px;">Send Us a Message</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" >
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>I am a…</label>
+      <select>
+        <option>Individual / Family Member</option>
+        <option>Healthcare / Rehabilitation Centre</option>
+        <option>Investor / Partner</option>
+        <option>Media / Press</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea rows="4" placeholder="Tell us how we can help…"></textarea>
+    </div>
+    <button class="form-submit">Send Message →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>BASYRHA</strong> — Seeing Beyond Limits &nbsp;·&nbsp; Mansoura National University, Egypt</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  function closeNav() { links.classList.remove('open'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASYRHA – Payment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pay.css">
+</head>
+<body>
+
+<div class="payment-overlay" id="paymentOverlay">
+  <div class="payment-modal">
+
+    <!-- CLOSE -->
+    <button class="close-btn" onclick="closePayment()" title="Close">✕</button>
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="left-inner">
+        <h2>Complete Your<br><em>Purchase</em></h2>
+        <p class="left-desc">You're one step away from giving the gift of independence. Secure, fast, and hassle-free.</p>
+
+        <!-- Purchase Type Selector -->
+        <p class="plan-selector-label">What Would You Like?</p>
+        <div class="plan-selector">
+          <button class="ps-btn active" data-type="bundle" onclick="selectType('bundle')">
+            <span class="ps-name">Device + Plan</span>
+            <span class="ps-price">Best value</span>
+          </button>
+          <button class="ps-btn" data-type="device" onclick="selectType('device')">
+            <span class="ps-name">Device Only</span>
+            <span class="ps-price">One-time</span>
+          </button>
+          <button class="ps-btn" data-type="plan" onclick="selectType('plan')">
+            <span class="ps-name">Plan Only</span>
+            <span class="ps-price">Existing device</span>
+          </button>
+        </div>
+
+        <!-- Plan Selector -->
+        <p class="plan-selector-label">Choose Your Plan</p>
+        <div class="plan-selector">
+          <button class="ps-btn" data-plan="basic" onclick="selectPlan('basic')">
+            <span class="ps-name">Basic</span>
+            <span class="ps-price">$5/mo</span>
+          </button>
+          <button class="ps-btn" data-plan="standard" onclick="selectPlan('standard')">
+            <span class="ps-name">Standard</span>
+            <span class="ps-price">$10/mo</span>
+          </button>
+          <button class="ps-btn" data-plan="premium" onclick="selectPlan('premium')">
+            <span class="ps-name">Premium</span>
+            <span class="ps-price">$20/mo</span>
+          </button>
+        </div>
+        <div class="plan-summary">
+          <div class="plan-row">
+            <span>Device</span>
+            <strong>BASYRHA Wearable</strong>
+          </div>
+          <div class="plan-row">
+            <span>Plan</span>
+            <strong id="left-plan">Standard</strong>
+          </div>
+          <div class="plan-row">
+            <span>Device Price</span>
+            <strong>$190</strong>
+          </div>
+          <div class="plan-row">
+            <span>Monthly</span>
+            <strong id="left-monthly">$10/mo</strong>
+          </div>
+          <div class="plan-divider"></div>
+          <div class="plan-row total-row">
+            <span>Total Today</span>
+            <strong id="left-total">$200</strong>
+          </div>
+        </div>
+
+        <div class="trust-badges">
+          <div class="badge">🔒 SSL Encrypted</div>
+          <div class="badge">🛡️ 30-Day Guarantee</div>
+          <div class="badge">🚚 Free Shipping</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <!-- STEP 1: Personal Info -->
+      <div class="step" id="step1">
+        <div class="step-header">
+          <div class="step-indicator">
+            <div class="dot active">1</div>
+            <div class="line"></div>
+            <div class="dot" id="d2">2</div>
+            <div class="line"></div>
+            <div class="dot" id="d3">3</div>
+          </div>
+        </div>
+
+        <h3 class="form-title">Your Information</h3>
+
+        <div class="form-row-2">
+          <div class="fg">
+            <label>First Name</label>
+            <input type="text">
+          </div>
+          <div class="fg">
+            <label>Last Name</label>
+            <input type="text">
+          </div>
+        </div>
+        <div class="fg">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com">
+        </div>
+        <div class="fg">
+          <label>Phone</label>
+          <input type="tel" placeholder="+20 10 0000 0000">
+        </div>
+        <div class="fg">
+          <label>Shipping Address</label>
+          <input type="text" placeholder="Street, City, Country">
+        </div>
+
+        <button class="primary-btn" onclick="go(2)">Continue →</button>
+      </div>
+
+      <!-- STEP 2: Payment -->
+      <div class="step hidden" id="step2">
+        <div class="step-header">
+          <div class="step-indicator">
+            <div class="dot done">✓</div>
+            <div class="line filled"></div>
+            <div class="dot active">2</div>
+            <div class="line"></div>
+            <div class="dot" id="d3b">3</div>
+          </div>
+        </div>
+
+        <h3 class="form-title">Payment Details</h3>
+
+        <div class="card-types">
+          <div class="ct">💳 Visa</div>
+          <div class="ct">💳 Mastercard</div>
+          <div class="ct">💳 Meeza</div>
+        </div>
+
+        <div class="fg">
+          <label>Cardholder Name</label>
+          <input type="text" placeholder="Name on card">
+        </div>
+        <div class="fg card-wrap">
+          <label>Card Number</label>
+          <input type="text" placeholder="0000  0000  0000  0000" maxlength="19" oninput="fmtCard(this)">
+          <span class="lock-icon">🔒</span>
+        </div>
+        <div class="form-row-2">
+          <div class="fg">
+            <label>Expiry</label>
+            <input type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExpiry(this)">
+          </div>
+          <div class="fg">
+            <label>CVV</label>
+            <input type="text" placeholder="• • •" maxlength="3">
+          </div>
+        </div>
+
+        <div class="secure-bar">
+          <span>🔐</span>
+          <p>Your card details are encrypted and never stored.</p>
+        </div>
+
+        <div class="btn-pair">
+          <button class="ghost-btn" onclick="go(1)">← Back</button>
+          <button class="primary-btn" onclick="go(3)">Review Order →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Confirm -->
+      <div class="step hidden" id="step3">
+        <div class="step-header">
+          <div class="step-indicator">
+            <div class="dot done">✓</div>
+            <div class="line filled"></div>
+            <div class="dot done">✓</div>
+            <div class="line filled"></div>
+            <div class="dot active">3</div>
+          </div>
+        </div>
+
+        <h3 class="form-title">Order Summary</h3>
+
+        <div class="summary-table">
+          <div class="sr"><span>Device</span><span>BASYRHA Wearable</span></div>
+          <div class="sr"><span>Device Price</span><span>$190.00</span></div>
+          <div class="sr"><span>Plan</span><span id="s-plan">Standard</span></div>
+          <div class="sr"><span>Monthly Fee</span><span id="s-monthly">$10/mo</span></div>
+          <div class="sr"><span>Shipping</span><span style="color:#22c55e">Free</span></div>
+          <div class="sr-divider"></div>
+          <div class="sr total"><span>Total Due Today</span><span id="s-total">$200</span></div>
+        </div>
+
+        <div class="terms-row">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to BASYRHA's <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.</label>
+        </div>
+
+        <div class="btn-pair">
+          <button class="ghost-btn" onclick="go(2)">← Back</button>
+          <button class="gold-btn" onclick="placeOrder()">Place Order ✓</button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="step hidden" id="stepOk">
+        <div class="success-wrap">
+          <div class="success-circle">✓</div>
+          <h3 class="form-title" style="text-align:center; margin-top:20px;">Order Confirmed!</h3>
+          <p class="success-msg">Thank you for choosing BASYRHA. A confirmation email is on its way. Your device ships within 3–5 business days.</p>
+          <button class="primary-btn" style="width:100%" onclick="closePayment()">Back to Home</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Purchase type ──
+  function selectType(key) {
+    document.querySelectorAll('[data-type]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.type === key);
+    });
+    // Show/hide plan selector based on type
+    const planSection = document.querySelector('.plan-selector-label:last-of-type');
+    const planSelector = document.querySelector('.plan-selector[data-role="plan"]');
+    const showPlan = key !== 'device';
+    document.querySelectorAll('.plan-section').forEach(el => {
+      el.style.display = showPlan ? '' : 'none';
+    });
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const typeBtn = document.querySelector('[data-type].active');
+    const type = typeBtn ? typeBtn.dataset.type : 'bundle';
+    const pd = plans[currentPlan];
+    const devicePrice = type === 'plan' ? 0 : 190;
+    const monthlyPrice = type === 'device' ? 0 : pd.monthly;
+    const total = devicePrice + monthlyPrice;
+
+    document.getElementById('left-plan').textContent    = type === 'device' ? '—' : pd.label;
+    document.getElementById('left-monthly').textContent = type === 'device' ? '—' : `$${monthlyPrice}/mo`;
+    document.getElementById('left-total').textContent   = `$${devicePrice + monthlyPrice}`;
+    document.getElementById('s-plan').textContent       = type === 'device' ? '—' : pd.label;
+    document.getElementById('s-monthly').textContent   = type === 'device' ? '—' : `$${monthlyPrice}/mo`;
+    document.getElementById('s-total').textContent     = `$${total}`;
+  }
+
+  
+  const plans = {
+    basic:    { label: 'Basic',    monthly: 5  },
+    standard: { label: 'Standard', monthly: 10 },
+    premium:  { label: 'Premium',  monthly: 20 },
+  };
+
+  // Init from URL param
+  const params = new URLSearchParams(window.location.search);
+  let currentPlan = params.get('plan') || 'standard';
+  if (!plans[currentPlan]) currentPlan = 'standard';
+
+  function selectPlan(key) {
+    currentPlan = key;
+    document.querySelectorAll('.ps-btn[data-plan]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.plan === key);
+    });
+    updateSummary();
+  }
+
+  // Run on load
+  selectPlan(currentPlan);
+
+  // ── Step navigation ──
+  function go(n) {
+    ['step1','step2','step3','stepOk'].forEach(id => {
+      document.getElementById(id).classList.add('hidden');
+    });
+    const el = document.getElementById('step'+n) || document.getElementById('stepOk');
+    el.classList.remove('hidden');
+    document.querySelector('.right-panel').scrollTop = 0;
+  }
+
+  function placeOrder() {
+    if (!document.getElementById('terms').checked) {
+      alert('Please agree to the Terms & Conditions.'); return;
+    }
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('stepOk').classList.remove('hidden');
+  }
+
+  function closePayment() {
+    // Go back to main site
+    window.location.href = 'index.html';
+  }
+
+  // ── Card formatting ──
+  function fmtCard(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,16);
+    el.value = v.replace(/(.{4})/g,'$1  ').trim();
+  }
+  function fmtExpiry(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,4);
+    if (v.length >= 3) v = v.substring(0,2) + ' / ' + v.substring(2);
+    el.value = v;
+  }
+</script>
+</body>
+</html>
