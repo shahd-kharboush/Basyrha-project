@@ -87,17 +87,16 @@ As the Front-End Developer of this website, I was responsible for the complete d
 
 # 📂 Project Structure
 basyrha-website/
-│
-├── index.html        # Main Home Page
-├── style.css         # Home Page Styles
-├── pay.html          # Purchase Page
-├── pay.css           # Purchase Page Styles
-│
-├── logo.webp
-├── about_img.webp
-├── Ai.webp
-├── nav.webp
-└── sos.webp
+*index.html        # Main Home Page
+*style.css         # Home Page Styles
+*pay.html          # Purchase Page
+*pay.css           # Purchase Page Styles
+
+*logo.webp
+*about_img.webp
+*Ai.webp
+*nav.webp
+*sos.webp
 
 ---
 
